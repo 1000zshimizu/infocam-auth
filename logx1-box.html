@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>LogX1 に戻ります</title>
+</head>
+<body>
+<p id="msg">LogX1 に戻っています…</p>
+<p><a id="link" href="#">戻らないときはここを押してください</a></p>
+<script>
+// Box のログイン後に ?code=…&state=… が付いて開かれる。そのまま LogX1（logx1://boxauth）へ渡すだけで、
+// どこにも送らず、保存もしない
+(function () {
+  var target = "logx1://boxauth" + window.location.search;
+  document.getElementById("link").href = target;
+  if (!window.location.search) {
+    document.getElementById("msg").textContent = "このページは LogX1 の Box ログイン用です。";
+    return;
+  }
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
